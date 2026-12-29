@@ -39,7 +39,7 @@ import (
 const (
 	defaultUIFilesFolder = "./dist/"
 	defaultExplorerHost  = "127.0.0.1:8001"
-	defaultSkycoinAddr   = "http://127.0.0.1:6420"
+	defaultSkycoinAddr   = "http://127.0.0.1:6660"
 
 	// timeout for requests to the backend skycoin node
 	skycoinRequestTimeout = time.Second * 30
