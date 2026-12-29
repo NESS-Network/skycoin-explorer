@@ -1,16 +1,14 @@
 ![skycoin explorer logo](https://user-images.githubusercontent.com/26845312/32426909-047fb2ae-c283-11e7-8031-6e88585a53c8.png)
 
-# Skycoin Explorer
+# Privateness Explorer
 
-[![Build Status](https://travis-ci.com/skycoin/skycoin-explorer.svg?branch=develop)](https://travis-ci.com/skycoin/skycoin-explorer)
+https://ness-explorer.magnetosphere.net
 
-https://explorer.skycoin.com
-
-Skycoin Explorer is a tool for checking the contents fo the Skycoin blockchain.
+Privateness Explorer is a tool for checking the contents fo the Privateness blockchain.
 
 You can check the state of blocks, transactions and more.
 
-[https://explorer.skycoin.com](https://explorer.skycoin.com)
+[https://ness-explorer.magnetosphere.net](https://ness-explorer.magnetosphere.net)
 
 # Table of Contents
 
@@ -24,7 +22,7 @@ You can check the state of blocks, transactions and more.
 - [API documentation](#api-documentation)
 - [Running the explorer](#running-the-explorer)
 	- [Build the explorer frontend](#build-the-explorer-frontend)
-  - [Run a skycoin node](#run-a-skycoin-node)
+  - [Run a NESS node](#run-a-skycoin-node)
   - [Start the server](#start-the-server)
   - [Open the frontend](#open-the-frontend)
 - [Development](#development)
@@ -40,9 +38,9 @@ The explorer is divided in 2 parts: the frontend and the optional server.
 
 The frontend is an Angular application that can be viewed in a web browser. When compiled, it is saved in the `/dist` fonder, inside the root of this repository.
 
-The server is a small program written in Go (Golang) which two functions: serve the contents of the `/dist` folder in [http://127.0.0.1:8001](http://127.0.0.1:8001) (making it is possible to open the frontend in a web browser) and provide an API for getting data from the blockchain. The API provided by the server is just a proxy that gets the data from a Skycoin node, so it needs a Skycoin node to be running to work.
+The server is a small program written in Go (Golang) which two functions: serve the contents of the `/dist` folder in [http://127.0.0.1:8001](http://127.0.0.1:8001) (making it is possible to open the frontend in a web browser) and provide an API for getting data from the blockchain. The API provided by the server is just a proxy that gets the data from a NESS node, so it needs a NESS node to be running to work.
 
-If you don't want to use the included server, the frontend is able to get the data directly from a Skycoin node. For that, you must open the `{explorerUrl}/node/{url}` address, replacing the `{url}` part with the URL for accessing the API of the local node, URL encoded. For example, if the local node is running in `127.0.0.1:6420` you must use `http://127.0.0.1:6420/api/`, which is `http:%2F%2F127.0.0.1:6420%2Fapi%2F` when URL encoded.
+If you don't want to use the included server, the frontend is able to get the data directly from a NESS node. For that, you must open the `{explorerUrl}/node/{url}` address, replacing the `{url}` part with the URL for accessing the API of the local node, URL encoded. For example, if the local node is running in `127.0.0.1:6660` you must use `http://127.0.0.1:6660/api/`, which is `http:%2F%2F127.0.0.1:6660%2Fapi%2F` when URL encoded.
 
 If you want to make the app use the included server again, just open `{explorerUrl}/node/null`.
 
@@ -52,7 +50,7 @@ When the explorer is being hosted in a server, you only need the URL to access i
 
 ### Software requirements
 
-For the server to work, you must install Go (Golang) v18.x or newer. You also need a Skycoin node v0.26 or newer (normally the node included with the desktop wallets does not work, as it must be running on the default port: 6420).
+For the server to work, you must install Go (Golang) v18.x or newer. You also need a NESS node v0.26 or newer (normally the node included with the desktop wallets does not work, as it must be running on the default port: 6420).
 
 For compiling the frontend or starting it in development mode, you need Node.js v14.20 or newer and a compatible version of the NPM package manager. If the frontend has already been compiled and will be opened through the included server (via [http://127.0.0.1:8001](http://127.0.0.1:8001)), these requirements are not necessary.
 
@@ -66,7 +64,7 @@ If you want to run Explorer on Docker refer to [Docker instructions](docker/imag
 
 ## API documentation
 
-The API provided by the server is similar to the Skycoin node API, but there are differences. You can find documentation about it in HTML format in [http://explorer.skycoin.com/api.html](http://explorer.skycoin.com/api.html) and in JSON format in [http://explorer.skycoin.com/api/docs](http://explorer.skycoin.com/api/docs).
+The API provided by the server is similar to the NESS node API, but there are differences. You can find documentation about it in HTML format in [http://explorer.skycoin.com/api.html](http://explorer.skycoin.com/api.html) and in JSON format in [http://explorer.skycoin.com/api/docs](http://explorer.skycoin.com/api/docs).
 
 If you are running the server locally, you can access the documentation in [http://127.0.0.1:8001/api.html](http://127.0.0.1:8001/api.html) and [http://127.0.0.1:8001/api/docs](http://127.0.0.1:8001/api/docs).
 
@@ -74,7 +72,7 @@ If you are running the server locally, you can access the documentation in [http
 
 For running the explorer, you need 3 things:
 1) A compiled version of the frontend (the application that will be shown in the browser).
-2) A Skycoin node running (for getting the blockchain data).
+2) A NESS node running (for getting the blockchain data).
 3) A server running (for being able to access the frontend and for it to be able to get the blockchain data).
 
 The frontend will not work if it is not opened with the server, unless you follow the steps to run a test version with the Angular test server.
@@ -89,9 +87,9 @@ make build-ng
 
 Note: if you do not want to install NPM or build the frontend, you can use a docker image to run the explorer.
 
-### Run a skycoin node
+### Run a NESS node
 
-You can clone the code of the Skycoin node in your `$GOPATH` folder and start a node instance by running the following commands:
+You can clone the code of the NESS node in your `$GOPATH` folder and start a node instance by running the following commands:
 
 ```sh
 go get github.com/skycoin/skycoin/cmd/...
@@ -99,7 +97,7 @@ cd $GOPATH/src/github.com/skycoin/skycoin
 make run-client
 ```
 
-If you already have a copy of the Skycoin node code, you can skip the first line.
+If you already have a copy of the NESS node code, you can skip the first line.
 
 For more information, go to [https://github.com/skycoin/skycoin](https://github.com/skycoin/skycoin).
 
@@ -111,7 +109,7 @@ To start the server, run this command in the repository root:
 make run
 ```
 
-The intermediate Go server assumes that the Skycoin node is running on `localhost:6420` (the default location of the Skycoin node). If the node is running in a different URL (even a remote one), then run this command instead:
+The intermediate Go server assumes that the NESS node is running on `localhost:6420` (the default location of the NESS node). If the node is running in a different URL (even a remote one), then run this command instead:
 
 ```sh
 SKYCOIN_ADDR={NODE_URL} make run
@@ -125,7 +123,7 @@ You can also configure the node and server addresses with CLI flags, run `go run
 
 ### Open the frontend
 
-If the Skycoin node and the server are already running, simply open [http://127.0.0.1:8001](http://127.0.0.1:8001) in a web browser.
+If the NESS node and the server are already running, simply open [http://127.0.0.1:8001](http://127.0.0.1:8001) in a web browser.
 
 ## Development
 
